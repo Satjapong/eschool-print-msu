@@ -125,16 +125,11 @@ export function TeacherView({
 
   return (
     <div className="space-y-8">
-      {/* Clean Page Title Header (No redundant yellow hero box) */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight sm:text-[28px]">
-            เอกสารประกอบการสอน
-          </h2>
-          <p className="mt-1 text-sm" style={{ color: "var(--soft)" }}>
-            อัปโหลดไฟล์ PDF คำนวณต้นทุนการพิมพ์ ตั้งราคาจำหน่าย และกำหนดห้องเรียนที่ใช้งาน
-          </p>
-        </div>
+      {/* Clean Page Title Header */}
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-[28px]">
+          เอกสารประกอบการสอน
+        </h2>
         <button
           type="button"
           onClick={() => {
@@ -165,9 +160,8 @@ export function TeacherView({
                 เผยแพร่ "{justPublished.title}" เรียบร้อยแล้ว
               </p>
               <p className="mt-0.5 text-xs opacity-90">
-                สั่งผลิต {justPublished.totalCopies} เล่ม · ราคาขายนักเรียน ฿
-                {formatBaht(justPublished.sellingPrice)}/เล่ม · ส่งเข้า{" "}
-                {justPublished.classrooms.length} ห้องเรียน
+                สั่งผลิต {justPublished.totalCopies} เล่ม ราคาขายนักเรียน ฿
+                {formatBaht(justPublished.sellingPrice)}/เล่ม ({justPublished.classrooms.length} ห้องเรียน)
               </p>
             </div>
           </div>
@@ -246,12 +240,7 @@ export function TeacherView({
 
       {/* Publications Ledger List */}
       <section className="space-y-3">
-        <div className="flex items-baseline justify-between">
-          <h3 className="text-base font-bold">รายการที่เผยแพร่แล้ว</h3>
-          <span className="text-xs" style={{ color: "var(--muted)" }}>
-            คลิกที่ห้องเรียนเพื่อตรวจดูมุมมองของนักเรียน
-          </span>
-        </div>
+        <h3 className="text-base font-bold">รายการที่เผยแพร่แล้ว</h3>
 
         {publications.length === 0 ? (
           <div className="msu-card flex flex-col items-center justify-center px-6 py-16 text-center">
@@ -304,22 +293,20 @@ export function TeacherView({
                   {/* Center Editorial Information */}
                   <div className="min-w-0 flex-1 space-y-3">
                     <div>
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                      <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                        <StatusBadge status={pub.status} subtle />
                         <span
                           className="font-semibold"
                           style={{ color: "var(--on-tint)" }}
                         >
                           {pub.subject}
                         </span>
-                        <span style={{ color: "var(--line-strong)" }}>•</span>
-                        <StatusBadge status={pub.status} subtle />
-                        <span style={{ color: "var(--line-strong)" }}>•</span>
                         <span style={{ color: "var(--soft)" }}>
                           {pub.teacherName}
                         </span>
                       </div>
 
-                      <h4 className="mt-1 text-lg font-bold leading-snug tracking-tight">
+                      <h4 className="mt-1.5 text-lg font-bold leading-snug tracking-tight">
                         {pub.title}
                       </h4>
 
@@ -328,12 +315,12 @@ export function TeacherView({
                         style={{ color: "var(--soft)" }}
                       >
                         {formatSpecSummary(pub)}
-                        <span className="mx-1.5" style={{ color: "var(--line-strong)" }}>
-                          ·
-                        </span>
-                        <span style={{ color: "var(--muted)" }}>
-                          {pub.pdfFilename}
-                        </span>
+                      </p>
+                      <p
+                        className="mt-0.5 text-xs"
+                        style={{ color: "var(--muted)" }}
+                      >
+                        {pub.pdfFilename}
                       </p>
                     </div>
 
@@ -391,7 +378,7 @@ export function TeacherView({
                                 className="font-normal tabular-nums"
                                 style={{ color: "var(--soft)" }}
                               >
-                                ({g.rooms.length} ห้อง · {g.totalStudents} คน)
+                                ({g.rooms.length} ห้อง, {g.totalStudents} คน)
                               </span>
                             </button>
                           ))

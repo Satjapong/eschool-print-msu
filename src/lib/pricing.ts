@@ -240,8 +240,8 @@ export function formatSpecSummary(item: {
           ? `สี ${item.colorPages} หน้า (หน้า ${item.colorPageSpec})`
           : `สี ${item.colorPages} หน้า`;
   const sideLabel = item.printSides === "double" ? "หน้า-หลัง" : "หน้าเดียว";
-  const coverLabel = item.includeColorCover ? " + ปกสี/ปกใส" : "";
-  return `${item.pageCount} หน้า · ${item.paperSize} · ${sideLabel} · ${colorLabel} · ${BINDING_LABELS[item.bindingType].short}${coverLabel}`;
+  const coverLabel = item.includeColorCover ? ", ปกสีและปกใส" : "";
+  return `${item.pageCount} หน้า, ${item.paperSize} ${sideLabel}, ${colorLabel}, ${BINDING_LABELS[item.bindingType].short}${coverLabel}`;
 }
 
 /**

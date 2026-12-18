@@ -10,7 +10,6 @@ import {
   FileText,
   FileUp,
   Loader2,
-  Lock,
   Minus,
   Plus,
   Sparkles,
@@ -552,7 +551,7 @@ export function TeacherWizard({
                 }}
               >
                 <span
-                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-full text-xs font-bold tabular-nums"
+                  className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded-[6px] text-xs font-bold tabular-nums"
                   style={
                     isCurrent
                       ? { backgroundColor: "var(--yellow)", color: "#18181a" }
@@ -642,9 +641,6 @@ export function TeacherWizard({
         <div className="msu-card p-6 sm:p-8">
           <div className="mb-6">
             <h3 className="text-lg font-bold">อัปโหลดไฟล์ PDF และข้อมูลเอกสาร</h3>
-            <p className="mt-0.5 text-sm" style={{ color: "var(--soft)" }}>
-              ระบบจะนับจำนวนหน้าและสร้างภาพหน้าปกให้อัตโนมัติจากหน้าแรกของไฟล์
-            </p>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12">
@@ -739,8 +735,7 @@ export function TeacherWizard({
                     </p>
                     <p className="break-all text-sm font-bold">{pdfFilename}</p>
                     <p className="text-xs tabular-nums" style={{ color: "var(--soft)" }}>
-                      จำนวน <strong>{pageCount} หน้า</strong> ·{" "}
-                      {(fileSizeBytes / 1024).toFixed(0)} KB
+                      จำนวน <strong>{pageCount} หน้า</strong> ({(fileSizeBytes / 1024).toFixed(0)} KB)
                     </p>
                     <button
                       type="button"
@@ -971,7 +966,7 @@ export function TeacherWizard({
                           className="text-xs font-semibold tabular-nums"
                           style={{ color: "var(--on-tint)" }}
                         >
-                          สี {selectedColorPages.length} หน้า · ขาว-ดำ{" "}
+                          สี {selectedColorPages.length} หน้า, ขาว-ดำ{" "}
                           {Math.max(0, pageCount - selectedColorPages.length)}{" "}
                           หน้า
                         </span>
@@ -1218,7 +1213,7 @@ export function TeacherWizard({
               >
                 <h4 className="text-sm font-bold">ใบแจงต้นทุนต่อเล่ม</h4>
                 <p className="mt-0.5 text-xs" style={{ color: "var(--muted)" }}>
-                  กระดาษ {calc.sheetCount} แผ่น · ขนาด {paperSize}
+                  กระดาษ {calc.sheetCount} แผ่น ขนาด {paperSize}
                 </p>
 
                 <dl
@@ -1299,9 +1294,6 @@ export function TeacherWizard({
         <div className="msu-card p-6 sm:p-8">
           <div className="mb-6">
             <h3 className="text-lg font-bold">บวกกำไรและตั้งราคาขายต่อเล่ม</h3>
-            <p className="mt-0.5 text-sm" style={{ color: "var(--soft)" }}>
-              ฝั่งนักเรียนจะเห็นเฉพาะราคาขายสุทธิ โดยไม่แสดงข้อมูลต้นทุนและส่วนต่างกำไร
-            </p>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12">
@@ -1548,14 +1540,6 @@ export function TeacherWizard({
                     </dd>
                   </div>
                 </dl>
-
-                <p
-                  className="mt-4 flex items-center gap-1.5 text-[11px]"
-                  style={{ color: "var(--muted)" }}
-                >
-                  <Lock className="h-3 w-3 shrink-0" />
-                  ต้นทุนและกำไรจะถูกซ่อนจากฝั่งนักเรียนโดยอัตโนมัติ
-                </p>
               </div>
 
               {calc.isBelowCost && (
@@ -1606,9 +1590,6 @@ export function TeacherWizard({
         <div className="msu-card p-6 sm:p-8">
           <div className="mb-6">
             <h3 className="text-lg font-bold">เลือกห้องเรียนและยืนยันเผยแพร่</h3>
-            <p className="mt-0.5 text-sm" style={{ color: "var(--soft)" }}>
-              เลือกห้องเรียนที่ใช้งานเอกสารนี้ ระบบจะคูณจำนวนนักเรียนให้อัตโนมัติ
-            </p>
           </div>
 
           <div className="grid gap-8 lg:grid-cols-12">
@@ -1786,11 +1767,11 @@ export function TeacherWizard({
                   </p>
                   <p className="mt-1 text-base font-bold leading-snug">{title}</p>
                   <p className="mt-0.5 text-xs" style={{ color: "var(--soft)" }}>
-                    {subject} · {teacherName}
+                    {subject} ({teacherName})
                   </p>
                   <p className="mt-1 text-xs" style={{ color: "var(--muted)" }}>
-                    {pageCount} หน้า · {paperSize} ·{" "}
-                    {printSides === "double" ? "หน้า-หลัง" : "หน้าเดียว"} ·{" "}
+                    {pageCount} หน้า, {paperSize}{" "}
+                    {printSides === "double" ? "หน้า-หลัง" : "หน้าเดียว"},{" "}
                     {BINDING_LABELS[bindingType].short}
                   </p>
                   {colorMode === "mixed" && normalizedColorPageSpec && (
@@ -1905,13 +1886,6 @@ export function TeacherWizard({
                     </>
                   )}
                 </button>
-
-                <p
-                  className="text-[11px] leading-relaxed"
-                  style={{ color: "var(--muted)" }}
-                >
-                  ยอดจำนวนนักเรียนและเรทราคาจะถูกล็อกเป็น Snapshot ณ เวลาที่เผยแพร่
-                </p>
               </div>
             </div>
           </div>

@@ -216,15 +216,10 @@ export function AdminView({
   return (
     <div className="space-y-8">
       {/* Clean Page Title + Sub-tab Switcher */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight sm:text-[28px]">
-            งานพิมพ์และตั้งค่าระบบ
-          </h2>
-          <p className="mt-1 text-sm" style={{ color: "var(--soft)" }}>
-            จัดการคิวสั่งผลิต ดาวน์โหลดต้นฉบับ PDF ปรับสถานะงาน และกำหนดเรทราคา/ห้องเรียน
-          </p>
-        </div>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-[28px]">
+          งานพิมพ์และตั้งค่าระบบ
+        </h2>
 
         <div
           className="inline-flex self-start rounded-[10px] border p-1 sm:self-auto"
@@ -414,16 +409,14 @@ export function AdminView({
 
                     {/* Specs & Room Packing List */}
                     <div className="min-w-0 flex-1 space-y-2.5">
-                      <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                      <div className="flex flex-wrap items-center gap-2.5 text-xs">
                         <StatusBadge status={pub.status} subtle />
-                        <span style={{ color: "var(--line-strong)" }}>•</span>
                         <span
                           className="font-semibold"
                           style={{ color: "var(--on-tint)" }}
                         >
                           {pub.subject}
                         </span>
-                        <span style={{ color: "var(--line-strong)" }}>•</span>
                         <span style={{ color: "var(--soft)" }}>
                           {pub.teacherName}
                         </span>
@@ -479,7 +472,7 @@ export function AdminView({
                                   borderColor: "var(--line)",
                                 }}
                               >
-                                {g.grade} ({g.rooms.length} ห้อง ·{" "}
+                                {g.grade} ({g.rooms.length} ห้อง,{" "}
                                 {g.totalStudents} เล่ม)
                               </span>
                             ))}

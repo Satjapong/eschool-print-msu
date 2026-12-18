@@ -268,7 +268,7 @@ export function generateSampleCoverSvg(params: {
   <polygon points="270,0 420,0 420,176 220,176" fill="#3a3a3d"/>
   <polygon points="256,0 272,0 222,176 206,176" fill="#ffffff"/>
   <polygon points="348,38 386,60 386,104 348,126 310,104 310,60" fill="none" stroke="#FFCD22" stroke-width="5" opacity="0.5"/>
-  <text x="40" y="54" font-family="'Noto Sans Thai', sans-serif" font-size="13" font-weight="700" fill="#1b1b1c">eSchool Print · สาธิต มมส.</text>
+  <text x="40" y="54" font-family="'Noto Sans Thai', sans-serif" font-size="13" font-weight="700" fill="#1b1b1c">eSchool Print สาธิต มมส.</text>
   <rect x="40" y="76" width="144" height="32" rx="16" fill="#1b1b1c"/>
   <text x="112" y="97" text-anchor="middle" font-family="'Noto Sans Thai', sans-serif" font-size="13" font-weight="700" fill="#FFCD22">${escapeXml(params.courseCode)}</text>
   <text x="40" y="144" font-family="'Noto Sans Thai', sans-serif" font-size="15" font-weight="600" fill="#1b1b1c">${escapeXml(params.subject)}</text>
@@ -277,7 +277,7 @@ export function generateSampleCoverSvg(params: {
   <rect x="40" y="388" width="340" height="104" rx="16" fill="#ffffff" stroke="#e4e2db" stroke-width="1.5"/>
   <text x="60" y="422" font-family="'Noto Sans Thai', sans-serif" font-size="13" font-weight="600" fill="#5a5a5e">ครูผู้สอน</text>
   <text x="60" y="446" font-family="'Noto Sans Thai', sans-serif" font-size="17" font-weight="700" fill="#1b1b1c">${escapeXml(params.teacherName)}</text>
-  <text x="60" y="474" font-family="'Noto Sans Thai', sans-serif" font-size="13" font-weight="600" fill="#644c00">${escapeXml(params.pageCount + " หน้า · " + params.bindingLabel)}</text>
+  <text x="60" y="474" font-family="'Noto Sans Thai', sans-serif" font-size="13" font-weight="600" fill="#644c00">${escapeXml(params.pageCount + " หน้า " + params.bindingLabel)}</text>
   <rect x="0" y="544" width="420" height="50" fill="#3a3a3d"/>
   <rect x="0" y="538" width="420" height="6" fill="#FFCD22"/>
   <text x="40" y="574" font-family="'Noto Sans Thai', sans-serif" font-size="12" font-weight="600" fill="#f3f3f1">โรงเรียนสาธิตมหาวิทยาลัยมหาสารคาม (ฝ่ายมัธยม)</text>

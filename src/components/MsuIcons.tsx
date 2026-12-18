@@ -58,51 +58,29 @@ export function StatusBadge({
 }) {
   const styleMap: Record<
     ProductionStatus,
-    { bg: string; text: string; dot: string }
+    { bg: string; text: string }
   > = {
     waiting: {
       bg: "var(--status-waiting-bg)",
       text: "var(--status-waiting-text)",
-      dot: "var(--status-waiting-dot)",
     },
     printing: {
       bg: "var(--status-printing-bg)",
       text: "var(--status-printing-text)",
-      dot: "var(--status-printing-dot)",
     },
     ready: {
       bg: "var(--status-ready-bg)",
       text: "var(--status-ready-text)",
-      dot: "var(--status-ready-dot)",
     },
   };
 
   const s = styleMap[status];
 
-  if (subtle) {
-    return (
-      <span
-        className="inline-flex items-center gap-1.5 text-xs font-semibold"
-        style={{ color: s.text }}
-      >
-        <span
-          className="h-2 w-2 rounded-full"
-          style={{ backgroundColor: s.dot }}
-        />
-        {STATUS_META[status].label}
-      </span>
-    );
-  }
-
   return (
     <span
-      className="inline-flex items-center gap-1.5 rounded-md px-2.5 py-0.5 text-xs font-semibold"
+      className={`inline-flex items-center rounded px-2 py-0.5 text-xs font-semibold ${subtle ? "" : ""}`}
       style={{ backgroundColor: s.bg, color: s.text }}
     >
-      <span
-        className="h-1.5 w-1.5 rounded-full"
-        style={{ backgroundColor: s.dot }}
-      />
       {STATUS_META[status].label}
     </span>
   );

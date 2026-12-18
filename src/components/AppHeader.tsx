@@ -104,7 +104,7 @@ export function AppHeader({
                 ปีการศึกษา 2569
               </p>
               <p className="text-[11px] text-[#dededf]/80 tabular-nums">
-                ระดับมัธยมศึกษา · {counts.classrooms} ห้องเรียน
+                ระดับมัธยมศึกษา ({counts.classrooms} ห้องเรียน)
               </p>
             </div>
             <button
@@ -184,13 +184,6 @@ export function AppHeader({
               );
             })}
           </nav>
-
-          <span
-            className="hidden text-xs md:inline"
-            style={{ color: "var(--muted)" }}
-          >
-            สลับมุมมองการใช้งานได้ทันที
-          </span>
         </div>
       </div>
     </header>
@@ -210,12 +203,12 @@ export function AppFooter() {
                 โรงเรียนสาธิตมหาวิทยาลัยมหาสารคาม (ฝ่ายมัธยม)
               </p>
               <p className="mt-0.5 text-xs text-[#d8d8dc]/75">
-                ตำบลขามเรียง อำเภอกันทรวิชัย จังหวัดมหาสารคาม 44150 · โทร. 043-719872
+                ตำบลขามเรียง อำเภอกันทรวิชัย จังหวัดมหาสารคาม 44150 โทร. 043-719872
               </p>
             </div>
           </div>
           <p className="text-xs text-[#d8d8dc]/65">
-            © 2569 eSchool Print · satitmsu_sec@satit.msu.ac.th
+            satitmsu_sec@satit.msu.ac.th
           </p>
         </div>
       </div>

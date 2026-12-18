@@ -6,7 +6,6 @@ import {
   Eye,
   FileText,
   Loader2,
-  Lock,
   X,
 } from "lucide-react";
 import {
@@ -120,15 +119,10 @@ export function StudentView({
   return (
     <div className="space-y-8">
       {/* Page Title & Quick Room Selector */}
-      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
-        <div>
-          <h2 className="text-2xl font-bold tracking-tight sm:text-[28px]">
-            รายการเอกสารประกอบการเรียน
-          </h2>
-          <p className="mt-1 text-sm" style={{ color: "var(--soft)" }}>
-            เลือกชั้นเรียนและห้องเรียน เพื่อตรวจสอบรายการหนังสือและราคาที่ต้องชำระ
-          </p>
-        </div>
+      <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        <h2 className="text-2xl font-bold tracking-tight sm:text-[28px]">
+          รายการเอกสารประกอบการเรียน
+        </h2>
 
         <div className="flex items-center gap-2">
           <label
@@ -264,8 +258,8 @@ export function StudentView({
           >
             <div>
               <p className="text-xs font-semibold" style={{ color: "var(--soft)" }}>
-                ห้องเรียน {data.classroom.name} · นักเรียน{" "}
-                {data.classroom.studentCount} คน
+                ห้องเรียน {data.classroom.name} (นักเรียน{" "}
+                {data.classroom.studentCount} คน)
               </p>
               <h3 className="mt-0.5 text-lg font-bold sm:text-xl">
                 รายการที่ต้องซื้อทั้งหมด{" "}
@@ -341,15 +335,14 @@ export function StudentView({
 
                   {/* Book Details */}
                   <div className="min-w-0 flex-1 space-y-2">
-                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs">
+                    <div className="flex flex-wrap items-center gap-2.5 text-xs">
+                      <StatusBadge status={item.status} subtle />
                       <span
                         className="font-semibold"
                         style={{ color: "var(--on-tint)" }}
                       >
                         {item.subject}
                       </span>
-                      <span style={{ color: "var(--line-strong)" }}>•</span>
-                      <StatusBadge status={item.status} subtle />
                     </div>
 
                     <h4 className="text-lg font-bold leading-snug tracking-tight">
@@ -367,10 +360,10 @@ export function StudentView({
                     </p>
 
                     <p className="text-xs" style={{ color: "var(--muted)" }}>
-                      {item.pageCount} หน้า · {BINDING_LABELS[item.bindingType].name} ·{" "}
+                      {item.pageCount} หน้า, {BINDING_LABELS[item.bindingType].name},{" "}
                       {item.paperSize}{" "}
                       {item.printSides === "double" ? "หน้า-หลัง" : "หน้าเดียว"}
-                      {item.includeColorCover ? " · ปกสีพร้อมแผ่นใส" : ""}
+                      {item.includeColorCover ? ", ปกสีพร้อมแผ่นใส" : ""}
                     </p>
 
                     {item.notes && (
@@ -530,7 +523,7 @@ export function StudentView({
               </div>
 
               <div
-                className="mt-6 space-y-2 border-t pt-4"
+                className="mt-6 border-t pt-4"
                 style={{ borderColor: "var(--line)" }}
               >
                 <div className="flex items-baseline justify-between">
@@ -541,13 +534,6 @@ export function StudentView({
                     ฿{formatBaht(previewItem.sellingPrice)}
                   </span>
                 </div>
-                <p
-                  className="flex items-center gap-1.5 text-[11px]"
-                  style={{ color: "var(--muted)" }}
-                >
-                  <Lock className="h-3 w-3 shrink-0" />
-                  แสดงเฉพาะภาพปกและรายละเอียดเอกสาร
-                </p>
               </div>
             </div>
           </div>
